@@ -40,10 +40,10 @@ describe('shortcuts', () => {
   });
 });
 
-describe('README', () => {
+describe('user guide', () => {
   it('lists every shortcut, so the docs match the keys', async () => {
     const { readFileSync } = await import('node:fs');
-    const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
-    for (const shortcut of SHORTCUTS) expect(readme, shortcut.label).toContain(`| ${shortcut.label} |`);
+    const guide = readFileSync(new URL('../docs/guide.md', import.meta.url), 'utf8');
+    for (const shortcut of SHORTCUTS) expect(guide, shortcut.label).toContain(`| ${shortcut.label} |`);
   });
 });
